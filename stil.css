@@ -117,3 +117,13 @@ input[type="checkbox"] {
 .ilan-karti p {
   margin: 0;
 }
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.filtreler > div {
+  min-width: 220px;
+}

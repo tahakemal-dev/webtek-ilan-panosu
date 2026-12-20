@@ -32,14 +32,34 @@ function kart(ilan) {
   return li;
 }
 
-// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
 function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
 
+function suzVeCiz() {
+  const seciliAlan = $("#alan")?.value ?? "";
+  const aranan = ($("#arama")?.value ?? "").trim().toLocaleLowerCase("tr");
+
+  const filtrelenen = ilanlar.filter((ilan) => {
+    const alanUygun = !seciliAlan || ilan.alan === seciliAlan;
+    const pozisyon = (ilan.pozisyon ?? "").toLocaleLowerCase("tr");
+    const firma = (ilan.firma ?? "").toLocaleLowerCase("tr");
+    const aramaUygun = !aranan || pozisyon.includes(aranan) || firma.includes(aranan);
+    return alanUygun && aramaUygun;
+  });
+
+  ciz(filtrelenen);
+}
+
+function filtreleriBagla() {
+  $("#alan")?.addEventListener("change", suzVeCiz);
+  $("#arama")?.addEventListener("input", suzVeCiz);
+}
+
 async function baslat() {
+  filtreleriBagla();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     const yanit = await fetch(ADRES);
@@ -47,7 +67,7 @@ async function baslat() {
       throw new Error(`HTTP ${yanit.status}`);
     }
     ilanlar = await yanit.json();
-    ciz(ilanlar);
+    suzVeCiz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
