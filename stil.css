@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   --ton: 18;
   --ana: hsl(var(--ton) 60% 35%);
   --acik: hsl(var(--ton) 45% 96%);
@@ -81,4 +81,39 @@ input[type="checkbox"] {
   width: auto;
   max-width: none;
   margin-right: 0.4rem;
+}
+
+#ilanlar {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.ilan-karti {
+  background: #fff;
+  border: 1px solid var(--cerceve);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ilan-karti h3 {
+  margin: 0;
+  color: var(--ana);
+  font-size: 1.05rem;
+}
+
+.ilan-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.ilan-karti p {
+  margin: 0;
 }
