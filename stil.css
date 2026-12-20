@@ -127,3 +127,30 @@ input[type="checkbox"] {
 .filtreler > div {
   min-width: 220px;
 }
+.bolum-basligi {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+#liste-sayisi {
+  font-weight: 600;
+  color: var(--ana);
+}
+
+button.basvur {
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--ana);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ana);
+  cursor: pointer;
+}
+
+button.basvur[aria-pressed="true"] {
+  background: var(--ana);
+  color: #fff;
+}

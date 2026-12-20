@@ -1,7 +1,31 @@
 const ADRES = "./ilanlar.json";
+const DEPO_ANAHTARI = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 let ilanlar = [];
+let basvuracaklarim = listeyiOku();
+
+function listeyiOku() {
+  try {
+    const ham = localStorage.getItem(DEPO_ANAHTARI);
+    if (!ham) return [];
+    const parsed = JSON.parse(ham);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(Number).filter((id) => Number.isFinite(id));
+  } catch {
+    return [];
+  }
+}
+
+function listeyiKaydet() {
+  localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+  const el = $("#liste-sayisi");
+  if (!el) return;
+  el.textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
 
 function durum(durumAdi, ileti) {
   const el = $("#durum");
@@ -11,6 +35,9 @@ function durum(durumAdi, ileti) {
 }
 
 function kart(ilan) {
+  const ilanId = Number(ilan.id);
+  const listede = basvuracaklarim.includes(ilanId);
+
   const li = document.createElement("li");
   li.className = "ilan-karti";
 
@@ -28,7 +55,14 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.ozet;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.dataset.id = String(ilanId);
+  dugme.textContent = listede ? "Listemden çıkar" : "Listeme ekle";
+  dugme.setAttribute("aria-pressed", String(listede));
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -36,6 +70,7 @@ function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
+  sayaciGuncelle();
 }
 
 function suzVeCiz() {
@@ -53,13 +88,31 @@ function suzVeCiz() {
   ciz(filtrelenen);
 }
 
-function filtreleriBagla() {
+function olaylariBagla() {
   $("#alan")?.addEventListener("change", suzVeCiz);
   $("#arama")?.addEventListener("input", suzVeCiz);
+
+  $("#ilanlar")?.addEventListener("click", (olay) => {
+    const dugme = olay.target.closest("button.basvur");
+    if (!dugme) return;
+
+    const id = Number(dugme.dataset.id);
+    if (!Number.isFinite(id)) return;
+
+    if (basvuracaklarim.includes(id)) {
+      basvuracaklarim = basvuracaklarim.filter((item) => item !== id);
+    } else {
+      basvuracaklarim.push(id);
+    }
+
+    listeyiKaydet();
+    suzVeCiz();
+  });
 }
 
 async function baslat() {
-  filtreleriBagla();
+  olaylariBagla();
+  sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     const yanit = await fetch(ADRES);
