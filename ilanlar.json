@@ -7,7 +7,7 @@
         "tur":  "staj",
         "sehir":  "Sakarya",
         "sonBasvuru":  "2027-01-15",
-        "aciklama":  "HTML, CSS ve JavaScript ile şirket içi panellerin arayüzünü geliştirecek yaz stajyeri."
+        "ozet":  "HTML, CSS ve JavaScript ile şirket içi panellerin arayüzünü geliştirecek yaz stajyeri."
     },
     {
         "id":  2,
@@ -17,7 +17,7 @@
         "tur":  "is",
         "sehir":  "İstanbul",
         "sonBasvuru":  "2026-12-31",
-        "aciklama":  "REST servisleri yazacak, veritabanı tasarımına katkı verecek yeni mezun."
+        "ozet":  "REST servisleri yazacak, veritabanı tasarımına katkı verecek yeni mezun."
     },
     {
         "id":  3,
@@ -27,7 +27,7 @@
         "tur":  "staj",
         "sehir":  "Ankara",
         "sonBasvuru":  "2027-02-01",
-        "aciklama":  "Satış verilerini temizleyip tablolara ve grafiklere dönüştürecek stajyer."
+        "ozet":  "Satış verilerini temizleyip tablolara ve grafiklere dönüştürecek stajyer."
     },
     {
         "id":  4,
@@ -37,7 +37,7 @@
         "tur":  "is",
         "sehir":  "Kocaeli",
         "sonBasvuru":  "2027-01-10",
-        "aciklama":  "Linux sunucuların bakımı, yedekleme ve kullanıcı desteği."
+        "ozet":  "Linux sunucuların bakımı, yedekleme ve kullanıcı desteği."
     },
     {
         "id":  5,
@@ -47,7 +47,7 @@
         "tur":  "is",
         "sehir":  "İzmir",
         "sonBasvuru":  "2027-01-20",
-        "aciklama":  "Duyarlı tasarım ve erişilebilirlik konusunda deneyimli geliştirici aranıyor."
+        "ozet":  "Duyarlı tasarım ve erişilebilirlik konusunda deneyimli geliştirici aranıyor."
     },
     {
         "id":  6,
@@ -57,7 +57,7 @@
         "tur":  "staj",
         "sehir":  "Sakarya",
         "sonBasvuru":  "2027-02-15",
-        "aciklama":  "Mobil uygulamanın kullandığı servislerin yazılması ve sınanması."
+        "ozet":  "Mobil uygulamanın kullandığı servislerin yazılması ve sınanması."
     },
     {
         "id":  7,
@@ -67,7 +67,7 @@
         "tur":  "is",
         "sehir":  "İstanbul",
         "sonBasvuru":  "2027-01-05",
-        "aciklama":  "Veri hatlarının kurulması ve raporlama altyapısının bakımı."
+        "ozet":  "Veri hatlarının kurulması ve raporlama altyapısının bakımı."
     },
     {
         "id":  8,
@@ -77,7 +77,7 @@
         "tur":  "staj",
         "sehir":  "Bursa",
         "sonBasvuru":  "2027-01-25",
-        "aciklama":  "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
+        "ozet":  "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
     },
     {
         "id":  9,
@@ -87,7 +87,7 @@
         "tur":  "staj",
         "sehir":  "Bursa",
         "sonBasvuru":  "2027-01-25",
-        "aciklama":  "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
+        "ozet":  "Bileşen tabanlı arayüz geliştirme, erişilebilirlik ve ekip içi kod incelemelerine destek."
     },
     {
         "id":  10,
@@ -97,6 +97,6 @@
         "tur":  "staj",
         "sehir":  "Bursa",
         "sonBasvuru":  "2027-01-25",
-        "aciklama":  "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
+        "ozet":  "Ham veri temizleme, SQL sorguları ve haftalık rapor panolarının hazırlanması."
     }
 ]
